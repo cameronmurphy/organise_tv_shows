@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["[0-9]*"]
   pull_request:
   workflow_dispatch:
 
@@ -81,7 +81,7 @@ jobs:
       # A release has to be signed and notarised; fail loudly rather than ship an ad-hoc
       # build that loses its macOS privacy grants on install.
       - name: Releases must be signed and notarisable
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           if [ "${{ steps.mode.outputs.signed }}" != "true" ]; then
             echo "::error::Refusing to release: no signing certificate available."; exit 1
@@ -117,7 +117,7 @@ jobs:
           if-no-files-found: error
 
       - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
           files: |
