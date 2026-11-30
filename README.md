@@ -32,7 +32,7 @@ $ SIGN_ID="Developer ID Application: … (TEAMID)" ./scripts/build.sh
 ```
 
 ## Releases
-GitHub Actions builds every pull request (ad hoc). Pushing a `vX.Y.Z` tag builds the binary, signs it with the
+GitHub Actions builds every pull request (ad hoc). Pushing a version tag (`X.Y.Z`, matching `__version__`) builds the binary, signs it with the
 Developer ID, notarises it and attaches it to a GitHub release. A Developer ID signature keeps macOS privacy grants
 (Downloads folder, removable volumes) across updates; an ad-hoc build is tied to its exact hash and loses them.
 
